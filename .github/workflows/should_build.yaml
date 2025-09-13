@@ -1,0 +1,26 @@
+name: Should Build
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: "Directory to check for changes"
+        required: true
+        type: string
+
+jobs:
+  check-changes:
+    runs-on: ubuntu-latest
+    outputs:
+      should-build: ${{ steps.changes.outputs.module == 'true' || steps.changes.outputs.shared == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dorny/paths-filter@v2
+        id: changes
+        with:
+          filters: |
+            module:
+              - '${{ inputs.working_directory }}/**'
+            shared:
+              - 'shared/**'

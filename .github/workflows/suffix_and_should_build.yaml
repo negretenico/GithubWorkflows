@@ -1,0 +1,19 @@
+name: Suffix and Should Build
+
+on:
+  workflow_call:
+    inputs:
+      working_directory:
+        description: "Directory to check for changes"
+        required: true
+        type: string
+
+jobs:
+  name-suffix:
+    uses: ./.github/workflows/suffix.yaml
+
+  check:
+    needs: name-suffix
+    uses: ./.github/workflows/should_build.yaml
+    with:
+      working_directory: ${{ inputs.working_directory }}

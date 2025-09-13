@@ -1,0 +1,18 @@
+name: Set Version Suffix
+
+on:
+  workflow_call:
+
+jobs:
+  suffix:
+    runs-on: ubuntu-latest
+    outputs:
+      version-suffix: ${{ steps.set-suffix.outputs.suffix }}
+    steps:
+      - id: set-suffix
+        run: |
+          if [[ "${GITHUB_REF##*/}" == "develop" ]]; then
+            echo "suffix=-dev" >> $GITHUB_OUTPUT
+          else
+            echo "suffix=" >> $GITHUB_OUTPUT
+          fi
