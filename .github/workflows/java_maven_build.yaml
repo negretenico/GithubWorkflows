@@ -49,10 +49,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Test with Maven
+      - name: Verify with Maven (tests + coverage check)
         if: ${{ !inputs.skip_tests }}
         working-directory: ${{ inputs.working_directory }}
-        run: mvn test
+        run: mvn verify -DskipCompile
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Deploy JAR to GitHub Packages
         working-directory: ${{ inputs.working_directory }}
